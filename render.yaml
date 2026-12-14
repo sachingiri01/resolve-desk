@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: resolvedesk-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev --workspace server --include-workspace-root && npm run build -w server
+    startCommand: npm start -w server
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: '1'
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: CLIENT_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
