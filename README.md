@@ -17,7 +17,8 @@ Wait for **Disposable demo ready**. Open [localhost:5173](http://localhost:5173)
 
 | Local role | Email                                                    | Local-only password |
 | ---------- | -------------------------------------------------------- | ------------------- |
-| Admin      | avery@example.test or sam@example.test                   | DeskDemo!2026       |
+| Admin      | admin123 (Avery Chen)                                    | admin123            |
+| Admin      | sam@example.test                                         | DeskDemo!2026       |
 | User       | maya@example.test, leo@example.test or nora@example.test | DeskDemo!2026       |
 
 Open a private window as Maya. Create a request and post a comment. In the admin window find it by title, assign Avery, change priority, move to In Progress and resolve with a summary. Refresh Maya's detail page to read the resolution. Try a third account to confirm access is denied.

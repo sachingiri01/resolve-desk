@@ -54,7 +54,7 @@ export async function seed() {
         email,
         name,
         role: i < 2 ? 'ADMIN' : 'USER',
-        passwordHash: await bcrypt.hash(password, 12),
+        passwordHash: await bcrypt.hash(local && i === 0 ? 'admin123' : password, 12),
       }))
     if (account.role !== (i < 2 ? 'ADMIN' : 'USER')) throw Error('Conflicting demo account')
     accounts.push(account)

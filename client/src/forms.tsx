@@ -13,7 +13,11 @@ export function Auth({ signup = false }: { signup?: boolean }) {
   const schema = z
     .object({
       name: signup ? name : z.string().optional(),
-      email: z.string().trim().email(),
+      email: z
+        .string()
+        .trim()
+        .transform((value) => (!signup && value === 'admin123' ? 'avery@example.test' : value))
+        .pipe(z.string().email()),
       password: z
         .string()
         .min(8)
@@ -57,10 +61,10 @@ export function Auth({ signup = false }: { signup?: boolean }) {
                 <Input autoComplete="name" {...register('name')} />
               </Field>
             )}
-            <Field label="Email" error={errors.email?.message}>
+            <Field label={signup ? 'Email' : 'Email or username'} error={errors.email?.message}>
               <Input
-                type="email"
-                autoComplete="email"
+                type={signup ? 'email' : 'text'}
+                autoComplete={signup ? 'email' : 'username'}
                 placeholder="you@company.com"
                 {...register('email')}
               />
