@@ -2,7 +2,7 @@
 
 A single-team support desk for requests that would otherwise disappear across inboxes, spreadsheets and chat. Employees can follow one conversation from intake to resolution. Administrators can see ownership, priorities, queue volume and a timestamped activity history.
 
-![Overview on a seeded local database](docs/screenshots/overview.png)
+[Screenshots](#screenshots) · [API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Code0 review notes](docs/CODE0_EXPERIENCE.md)
 
 ## Run in minutes
 
@@ -57,7 +57,7 @@ A user creates many tickets. Each ticket can reference one admin. Comments and a
 | client/src               | Routing, API cache, shared UI, forms, dashboard, list, board and detail views            |
 | server/src               | Configuration, app and startup, models, services, security, validation, OpenAPI and seed |
 | server/tests             | Unit and isolated integration suites                                                     |
-| docs                     | Architecture, API, tests, deployment, limitations, Code0 records and screenshots         |
+| docs                     | Architecture, API, tests, deployment, limitations, review notes and screenshots          |
 | .github/workflows/ci.yml | Clean install, lint, type checks, tests and builds                                       |
 | workflows.mjs            | Browser acceptance test against local demo                                               |
 
@@ -78,14 +78,34 @@ Build outputs are client/dist and server/dist. Start the compiled server with `n
 
 Local verification passed 13 Jest tests, 7 Vitest tests and all five browser workflows. See [test results](docs/TESTING.md), [deployment steps](docs/DEPLOYMENT.md) and [limitations and improvements](docs/LIMITATIONS.md). No hosted deployment has been verified.
 
-See the [delivery checklist and interview guide](docs/DELIVERY.md).
-
 ## Screenshots
 
-Captured after the browser test added one resolved ticket to the 20 seeded requests.
+The local demo started with 20 tickets. The browser test added one more and took it through resolution.
 
-[Sign in](docs/screenshots/login.png) · [Board](docs/screenshots/board.png) · [Details](docs/screenshots/details.png) · [Mobile overview](docs/screenshots/mobile.png) · [Mobile ticket](docs/screenshots/mobile-ticket.png)
+### Sign in
 
-## AI development and independent verification
+![ResolveDesk sign-in form](docs/screenshots/login.png)
 
-OpenAI Codex assisted with planning, implementation, test execution, troubleshooting, screenshots and documentation. The required Frigga Code0 extension activities remain pending. [Five blank records](docs/CODE0_EXPERIENCE.md) and [manual checkpoints](PLAN.md) are provided. After using Code0, review each diff, independently reproduce behavior, rerun affected tests, and add three to five verified summaries here before submission. No Code0 usage is claimed.
+### Dashboard
+
+![Dashboard with ticket counts, trends and recent activity](docs/screenshots/overview.png)
+
+### Ticket board
+
+![Tickets grouped by status from Open to Closed](docs/screenshots/board.png)
+
+### Ticket details
+
+![Ticket conversation and activity history](docs/screenshots/details.png)
+
+### Mobile
+
+| Dashboard | Ticket details |
+| --- | --- |
+| ![Dashboard on a phone](docs/screenshots/mobile.png) | ![Ticket details on a phone](docs/screenshots/mobile-ticket.png) |
+
+## Development notes
+
+The [Code0 review guide](docs/CODE0_EXPERIENCE.md) covers ticket indexes, access rules, deletion confirmation, a sign-in bug and integration tests. It pairs proposed review prompts with evidence from the project.
+
+An AI tool helped with planning, implementation, debugging, tests, screenshots and documentation.

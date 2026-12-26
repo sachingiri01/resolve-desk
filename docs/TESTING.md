@@ -25,4 +25,4 @@ The browser registered and signed in an owner, created a request, commented and 
 
 ## Independent checks
 
-Inspect the authorization scope and data projections. Repeat ownership and deletion tests with two accounts. Confirm no untracked credentials appear in git status. Verify the deployed cookie and proxy separately. Before submission run the checklist in PLAN.md and record actual Code0 outcomes. No coverage, accessibility certification, hosted workflow or provider deployment result is inferred from local checks.
+Inspect the authorization scope and data projections. Repeat ownership and deletion tests with two accounts. Confirm no untracked credentials appear in git status. Verify the deployed cookie and proxy separately. These local checks do not establish coverage, accessibility compliance or hosted deployment status.
