@@ -106,6 +106,6 @@ The local demo started with 20 tickets. The browser test added one more and took
 
 ## Development notes
 
-I used Code0 in VS Code to review ticket queries, permissions and deletion, and to investigate a sign-in bug. [What I asked Code0](docs/CODE0_EXPERIENCE.md)
+The [Code0 review guide](docs/CODE0_EXPERIENCE.md) covers ticket indexes, access rules, deletion confirmation, a sign-in bug and integration tests. It pairs proposed review prompts with evidence from the project.
 
 An AI tool helped with planning, implementation, debugging, tests, screenshots and documentation.
